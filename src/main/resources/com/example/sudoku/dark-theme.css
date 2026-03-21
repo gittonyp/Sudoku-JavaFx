@@ -1,41 +1,214 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   SUDOKU – DARK THEME  (Catppuccin-inspired palette)
+   SUDOKU  –  DARK THEME  (Catppuccin-inspired palette)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ── Root / window background ─────────────────────────────────────────────── */
+/* ── Global defaults ──────────────────────────────────────────────────────── */
 .root {
     -fx-background-color: #1e1e2e;
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
 }
 
-.root-container {
+/* ═══════════════════════════════════════════════════════════════════════════
+   HOME SCREEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.home-root {
     -fx-background-color: #1e1e2e;
 }
 
-/* ── Title ────────────────────────────────────────────────────────────────── */
-.game-title {
-    -fx-font-size: 30px;
+/* Title */
+.home-title {
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cdd6f4;
+    -fx-effect: dropshadow(gaussian, rgba(137, 180, 250, 0.25), 6, 0, 0, 2);
+}
+
+.home-subtitle {
+    -fx-font-size: 15px;
+    -fx-text-fill: #a6adc8;
+    -fx-font-style: italic;
+}
+
+/* ── Difficulty cards ─────────────────────────────────────────────────────── */
+.diff-card {
+    -fx-background-color: #2d2d44;
+    -fx-background-radius: 14;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 14;
+    -fx-border-width: 2;
+    -fx-padding: 18 24 18 24;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 10, 0, 0, 3);
+}
+
+.diff-card:hover {
+    -fx-background-color: #363653;
+    -fx-border-color: #89b4fa;
+    -fx-effect: dropshadow(gaussian, rgba(137, 180, 250, 0.22), 14, 0, 0, 4);
+}
+
+.diff-card-name {
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
     -fx-text-fill: #cdd6f4;
 }
 
-/* ── Timer & best score ───────────────────────────────────────────────────── */
-.timer-label {
+.diff-card-info {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6c7086;
+}
+
+.diff-card-best {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #89b4fa;
+}
+
+/* ── Home action buttons ──────────────────────────────────────────────────── */
+.home-btn {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 28 11 28;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-border-width: 2;
+}
+
+.home-resume-btn {
+    -fx-background-color: #89b4fa;
+    -fx-text-fill: #1e1e2e;
+    -fx-border-color: #89b4fa;
+}
+
+.home-resume-btn:hover {
+    -fx-background-color: #74c7ec;
+    -fx-border-color: #74c7ec;
+}
+
+.home-resume-btn:pressed {
+    -fx-background-color: #5ea7d8;
+}
+
+.home-resume-btn:disabled {
+    -fx-opacity: 0.35;
+    -fx-cursor: default;
+}
+
+.home-custom-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #89b4fa;
+    -fx-border-color: #45475a;
+}
+
+.home-custom-btn:hover {
+    -fx-background-color: #313244;
+    -fx-border-color: #89b4fa;
+}
+
+.home-custom-btn:pressed {
+    -fx-background-color: #45475a;
+}
+
+/* ── Home theme toggle ────────────────────────────────────────────────────── */
+.home-theme-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #a6adc8;
+    -fx-font-size: 13px;
+    -fx-padding: 6 14;
+    -fx-background-radius: 20;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.home-theme-btn:hover {
+    -fx-background-color: #313244;
+    -fx-border-color: #6c7086;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GAME SCREEN SHELL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.game-root {
+    -fx-background-color: #1e1e2e;
+}
+
+/* ── Game header bar ──────────────────────────────────────────────────────── */
+.game-header {
+    -fx-background-color: #24243e;
+    -fx-border-color: #45475a;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0, 0, 2);
+}
+
+.game-header-title {
     -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cdd6f4;
+}
+
+.back-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #89b4fa;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 6 12;
+    -fx-background-radius: 7;
+    -fx-cursor: hand;
+}
+
+.back-btn:hover {
+    -fx-background-color: #313244;
+    -fx-background-radius: 7;
+}
+
+.diff-badge {
+    -fx-background-color: #313244;
+    -fx-background-radius: 20;
+    -fx-text-fill: #89b4fa;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-padding: 4 13 4 13;
+}
+
+.theme-btn {
+    -fx-background-color: transparent;
+    -fx-font-size: 16px;
+    -fx-padding: 4 8;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #cdd6f4;
+}
+
+.theme-btn:hover {
+    -fx-background-color: #313244;
+    -fx-background-radius: 6;
+}
+
+/* ── Timer ────────────────────────────────────────────────────────────────── */
+.timer-label {
+    -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-text-fill: #89b4fa;
 }
 
 .best-score-label {
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-text-fill: #a6adc8;
 }
 
-/* ── Section / status labels ──────────────────────────────────────────────── */
-.section-label {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #cdd6f4;
+/* ── Controls panel ───────────────────────────────────────────────────────── */
+.controls-panel {
+    -fx-background-color: #24243e;
+    -fx-border-color: #45475a;
+    -fx-border-width: 2 0 0 0;
 }
 
 .status-label {
@@ -44,123 +217,153 @@
     -fx-font-style: italic;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════════
-   BOARD BORDERS
-   The GridPane backgrounds show through the gaps between cells to create the
-   classic thick-box / thin-cell Sudoku border look.
-   ══════════════════════════════════════════════════════════════════════════════ */
-.board-outer {
-    -fx-background-color: #6c7086;
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUDOKU BOARD  –  CELLS
+   Border widths are set via INLINE STYLES on each cell (position-dependent),
+   so these CSS rules only handle colours, backgrounds, and fonts.
+   Rule ordering matters: for equal specificity the LAST rule wins.
+   Priority chain:
+     sudoku-cell  →  sudoku-given  →  sudoku-related  →  sudoku-same-value
+     →  sudoku-selected  →  sudoku-hint
+   sudoku-error only changes text colour; it never fights background rules.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-.board-box {
-    -fx-background-color: #6c7086;
-}
-
-/* ══════════════════════════════════════════════════════════════════════════════
-   CELLS
-   Order matters: later rules with the same specificity override earlier ones.
-   Priority (lowest → highest background): given → related → same-value → selected
-   Error (text colour) and hint / visualiser colours sit on top.
-   ══════════════════════════════════════════════════════════════════════════════ */
-
-/* 1. Base cell */
+/* 1. Base editable cell */
 .sudoku-cell {
     -fx-control-inner-background: #2d2d44;
     -fx-text-inner-color: #cdd6f4;
-    -fx-font-size: 22px;
+    -fx-font-size: 21px;
     -fx-font-weight: bold;
     -fx-alignment: center;
     -fx-background-radius: 0;
     -fx-background-insets: 0;
-    -fx-border-color: transparent;
-    -fx-border-width: 0;
     -fx-padding: 0;
     -fx-highlight-fill: #1e3a5f;
     -fx-highlight-text-fill: #cdd6f4;
 }
 
-/* 2. Pre-filled / given clue */
+/* 2. Pre-filled clue (given) */
 .sudoku-cell.sudoku-given {
     -fx-control-inner-background: #1e1e30;
     -fx-text-inner-color: #89b4fa;
 }
 
-/* 3. Same row / column / box as the selected cell */
+/* 3. Same row / column / 3×3 box as selected */
 .sudoku-cell.sudoku-related {
     -fx-control-inner-background: #252545;
 }
 
 /* 4. Carries the same digit as the selected cell */
 .sudoku-cell.sudoku-same-value {
-    -fx-control-inner-background: #3e3000;
+    -fx-control-inner-background: #3e3200;
 }
 
-/* 5. Currently selected cell  (overrides given, related, same-value) */
+/* 5. Currently selected cell */
 .sudoku-cell.sudoku-selected {
     -fx-control-inner-background: #1e3a5f;
 }
 
-/* 6. Conflict / error  – changes text colour only, preserves background */
+/* 6. Conflict / error  –  text colour only, background unchanged */
 .sudoku-cell.sudoku-error {
     -fx-text-inner-color: #f38ba8;
 }
 
-/* 7. Advanced-hint highlight */
+/* 7. Advanced-hint highlight (overrides selected background) */
 .sudoku-cell.sudoku-hint {
-    -fx-control-inner-background: #1e3a2a;
+    -fx-control-inner-background: #1a3a28;
     -fx-text-inner-color: #a6e3a1;
 }
 
 /* 8. Visualiser: forward placement */
 .sudoku-cell.sudoku-visualizer-forward {
-    -fx-control-inner-background: #1e3a2a;
+    -fx-control-inner-background: #1a3a28;
     -fx-text-inner-color: #a6e3a1;
 }
 
-/* 9. Visualiser: backtrack (erase) */
+/* 9. Visualiser: backtrack / erase */
 .sudoku-cell.sudoku-visualizer-backtrack {
     -fx-control-inner-background: #3a1e22;
     -fx-text-inner-color: #f38ba8;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════════
-   BUTTONS
-   ══════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   NUMPAD
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.numpad-btn {
+    -fx-background-color: #313244;
+    -fx-text-fill: #cdd6f4;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: #45475a;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+.numpad-btn:hover {
+    -fx-background-color: #45475a;
+    -fx-border-color: #89b4fa;
+}
+
+.numpad-btn:pressed {
+    -fx-background-color: #585b70;
+    -fx-text-fill: #ffffff;
+}
+
+.numpad-clear {
+    -fx-background-color: #3a1e22;
+    -fx-text-fill: #f38ba8;
+    -fx-border-color: #5a2a30;
+    -fx-font-size: 16px;
+}
+
+.numpad-clear:hover {
+    -fx-background-color: #5a2a30;
+    -fx-border-color: #f38ba8;
+}
+
+.numpad-clear:pressed {
+    -fx-background-color: #7a3a40;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTROL BUTTONS  (used in both home and game screens)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .control-button {
     -fx-background-color: #313244;
     -fx-text-fill: #cdd6f4;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-padding: 7 14 7 14;
-    -fx-background-radius: 6;
+    -fx-padding: 7 13 7 13;
+    -fx-background-radius: 7;
     -fx-border-color: #45475a;
-    -fx-border-radius: 6;
+    -fx-border-radius: 7;
     -fx-border-width: 1;
     -fx-cursor: hand;
 }
 
 .control-button:hover {
     -fx-background-color: #45475a;
-    -fx-border-color: #6c7086;
+    -fx-border-color: #89b4fa;
 }
 
 .control-button:pressed {
     -fx-background-color: #585b70;
+    -fx-text-fill: #ffffff;
 }
 
 .control-button:disabled {
-    -fx-opacity: 0.4;
+    -fx-opacity: 0.35;
     -fx-cursor: default;
 }
 
-/* Active / selected difficulty button */
-.diff-active {
-    -fx-background-color: #89b4fa;
-    -fx-text-fill: #1e1e2e;
-    -fx-border-color: #74c7ec;
-}
-
-.diff-active:hover {
-    -fx-background-color: #74c7ec;
+/* Misc labels */
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #cdd6f4;
 }
