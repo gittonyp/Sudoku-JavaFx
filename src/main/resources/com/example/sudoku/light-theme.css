@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SUDOKU – LIGHT THEME
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Root / window background ─────────────────────────────────────────────── */
+.root {
+    -fx-background-color: #f0f2f5;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.root-container {
+    -fx-background-color: #f0f2f5;
+}
+
+/* ── Title ────────────────────────────────────────────────────────────────── */
+.game-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+/* ── Timer & best score ───────────────────────────────────────────────────── */
+.timer-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+.best-score-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #546e7a;
+}
+
+/* ── Section / status labels ──────────────────────────────────────────────── */
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #37474f;
+}
+
+.status-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #455a64;
+    -fx-font-style: italic;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOARD BORDERS
+   The GridPane backgrounds show through the gaps between cells to create the
+   classic thick-box / thin-cell Sudoku border look.
+   ══════════════════════════════════════════════════════════════════════════════ */
+.board-outer {
+    -fx-background-color: #1a1a2e;
+}
+
+.board-box {
+    -fx-background-color: #1a1a2e;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CELLS
+   Order matters: later rules with the same specificity override earlier ones.
+   Priority (lowest → highest background): given → related → same-value → selected
+   Error (text colour) and hint / visualiser colours sit on top.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* 1. Base cell */
+.sudoku-cell {
+    -fx-control-inner-background: #ffffff;
+    -fx-text-inner-color: #1a237e;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-highlight-fill: #bbdefb;
+    -fx-highlight-text-fill: #1a237e;
+}
+
+/* 2. Pre-filled / given clue */
+.sudoku-cell.sudoku-given {
+    -fx-control-inner-background: #e8eaf6;
+    -fx-text-inner-color: #283593;
+}
+
+/* 3. Same row / column / box as the selected cell */
+.sudoku-cell.sudoku-related {
+    -fx-control-inner-background: #e3f2fd;
+}
+
+/* 4. Carries the same digit as the selected cell */
+.sudoku-cell.sudoku-same-value {
+    -fx-control-inner-background: #fff9c4;
+}
+
+/* 5. Currently selected cell  (overrides given, related, same-value) */
+.sudoku-cell.sudoku-selected {
+    -fx-control-inner-background: #90caf9;
+}
+
+/* 6. Conflict / error  – changes text colour only, preserves background */
+.sudoku-cell.sudoku-error {
+    -fx-text-inner-color: #c62828;
+}
+
+/* 7. Advanced-hint highlight */
+.sudoku-cell.sudoku-hint {
+    -fx-control-inner-background: #c8e6c9;
+    -fx-text-inner-color: #1b5e20;
+}
+
+/* 8. Visualiser: forward placement */
+.sudoku-cell.sudoku-visualizer-forward {
+    -fx-control-inner-background: #a5d6a7;
+    -fx-text-inner-color: #1b5e20;
+}
+
+/* 9. Visualiser: backtrack (erase) */
+.sudoku-cell.sudoku-visualizer-backtrack {
+    -fx-control-inner-background: #ffcdd2;
+    -fx-text-inner-color: #b71c1c;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════════════════════════════════════════════ */
+.control-button {
+    -fx-background-color: #e0e4f0;
+    -fx-text-fill: #1a237e;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-border-color: #9fa8da;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.control-button:hover {
+    -fx-background-color: #c5cae9;
+    -fx-border-color: #7986cb;
+}
+
+.control-button:pressed {
+    -fx-background-color: #9fa8da;
+}
+
+.control-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+/* Active / selected difficulty button */
+.diff-active {
+    -fx-background-color: #1565c0;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #0d47a1;
+}
+
+.diff-active:hover {
+    -fx-background-color: #1976d2;
+}
