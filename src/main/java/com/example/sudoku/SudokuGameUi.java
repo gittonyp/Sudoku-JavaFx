@@ -375,9 +375,8 @@ public class SudokuGameUi extends Application {
         applyCellBorderStyles();
     }
 
-    /** Re-applies border inline-styles to all cells with the current theme colour. */
     private void applyCellBorderStyles() {
-        String color = darkMode ? "#6c7086" : "#2d3561";
+        String color = darkMode ? "#a6e3a1" : "#ff9800"; // Bright orange grid lines
         for (int r = 0; r < SIZE; r++)
             for (int c = 0; c < SIZE; c++)
                 cells[r][c].setStyle(makeBorderStyle(r, c, color));
@@ -723,8 +722,15 @@ public class SudokuGameUi extends Application {
             }
         }
 
-        if (!cell.getText().isEmpty() && hasConflict(row, col))
-            classes.add("sudoku-error");
+        if (!cell.getText().isEmpty()) {
+            boolean isWrong = false;
+            if (!inputMode && solutionBoard != null) {
+                isWrong = (Integer.parseInt(cell.getText()) != solutionBoard[row][col]);
+            } else {
+                isWrong = hasConflict(row, col);
+            }
+            if (isWrong) classes.add("sudoku-error");
+        }
 
         // ── Advanced-hint highlight ─────────────────────────────────────────
         // Tracked as instance fields so this check always reflects the current
@@ -733,6 +739,9 @@ public class SudokuGameUi extends Application {
             classes.add("sudoku-hint");
 
         cell.getStyleClass().setAll(classes);
+        if (row == 0 && col == 0) {
+            System.out.println("[DEBUG_SUDOKU] cell[0][0] classes: " + classes);
+        }
     }
 
     private boolean hasConflict(int row, int col) {
@@ -1222,6 +1231,8 @@ public class SudokuGameUi extends Application {
         s.getStylesheets().clear();
         String css = darkMode ? "dark-theme.css" : "light-theme.css";
         var    url = getClass().getResource(css);
+        System.out.println("[DEBUG_SUDOKU] Applying theme: " + css);
+        System.out.println("[DEBUG_SUDOKU] Resolved URL: " + url);
         if (url != null) s.getStylesheets().add(url.toExternalForm());
     }
 
